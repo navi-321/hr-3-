@@ -1,0 +1,253 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  --primary: #0E7F6E;
+  --primary-hover: #0FB898;
+  --accent: #F59E0B;
+  --accent-dim: rgba(245, 158, 11, 0.15);
+  --accent-glow: rgba(245, 158, 11, 0.4);
+  --surface: #F0FAF8;
+  --bg-deep: #060D0C;
+  --bg-card: #0B1614;
+  --bg-card-hover: #111F1C;
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-active: rgba(15, 184, 152, 0.5);
+  --text-primary: #F0FAF8;
+  --text-muted: rgba(240, 250, 248, 0.55);
+  --text-dim: rgba(240, 250, 248, 0.3);
+  --teal-glow: rgba(14, 127, 110, 0.55);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Sora', sans-serif;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+.font-mono-data {
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* Animations */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+@keyframes floatUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cardReveal {
+  0% { opacity: 0; transform: translateY(28px) scale(0.98); filter: blur(6px); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+@keyframes lineGrow {
+  0% { stroke-dashoffset: 400; opacity: 0; }
+  30% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0.5; }
+}
+
+@keyframes amberPulse {
+  0%, 100% { box-shadow: 0 0 8px var(--accent-glow), 0 0 18px var(--accent-dim); }
+  50% { box-shadow: 0 0 14px var(--accent-glow), 0 0 36px rgba(245, 158, 11, 0.22); }
+}
+
+@keyframes dotBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+@keyframes progressFill {
+  from { width: 0%; }
+  to { width: var(--progress-width); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(36px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scanLine {
+  0% { transform: translateY(-100%); opacity: 0; }
+  10% { opacity: 0.5; }
+  90% { opacity: 0.5; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+@keyframes gridDraw {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ringFill {
+  from { stroke-dashoffset: 283; }
+  to { stroke-dashoffset: var(--ring-offset); }
+}
+
+.hero-stat-float {
+  animation: floatUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.card-reveal {
+  opacity: 0;
+}
+
+.card-reveal.visible {
+  animation: cardReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.amber-glow {
+  animation: amberPulse 2.8s ease-in-out infinite;
+}
+
+.dot-live {
+  animation: dotBlink 1.6s ease-in-out infinite;
+}
+
+/* Grid background — teal hue */
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(14, 127, 110, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 127, 110, 0.1) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Network card hover states */
+.network-card {
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  border: 1px solid var(--border-subtle);
+}
+
+.network-card:hover {
+  border-color: var(--border-active);
+  background: var(--bg-card-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 28px rgba(14, 127, 110, 0.22), 0 0 0 1px rgba(15, 184, 152, 0.25);
+}
+
+.network-card.illuminated {
+  border-color: rgba(245, 158, 11, 0.35);
+  box-shadow: 0 0 18px rgba(245, 158, 11, 0.1);
+}
+
+/* Assessment styles */
+.quiz-option {
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+
+.quiz-option:hover {
+  border-color: rgba(15, 184, 152, 0.55);
+  background: rgba(14, 127, 110, 0.08);
+}
+
+.quiz-option.selected {
+  border-color: var(--accent);
+  background: rgba(245, 158, 11, 0.07);
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.18);
+}
+
+/* Percentile bar */
+.percentile-bar {
+  background: linear-gradient(to right, #0E7F6E, #0FB898, #F59E0B);
+}
+
+/* Sticky CTA */
+.sticky-cta {
+  transform: translateY(100%);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sticky-cta.visible {
+  transform: translateY(0);
+}
+
+/* Scan overlay */
+.scan-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 38%, rgba(6, 13, 12, 0.72) 100%);
+  pointer-events: none;
+}
+
+/* Text gradients */
+.text-gradient-teal {
+  background: linear-gradient(135deg, #0FB898 0%, #F59E0B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-soft {
+  background: linear-gradient(135deg, #F0FAF8 0%, #6EE7D4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Heat dot */
+.heat-dot {
+  animation: pulseGlow 2.2s ease-in-out infinite;
+}
+
+/* Connection lines */
+.connection-line {
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+}
+
+.connection-line.animated {
+  animation: lineGrow 1.1s ease-out forwards;
+}
+
+/* Score ring */
+.score-ring {
+  stroke-dasharray: 283;
+  stroke-dashoffset: 283;
+  transition: stroke-dashoffset 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Noise texture */
+.noise-overlay {
+  position: relative;
+}
+
+.noise-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.035;
+}
+
+@media (max-width: 768px) {
+  .hero-headline {
+    font-size: 2.4rem;
+    line-height: 1.1;
+  }
+}
